@@ -1,0 +1,27 @@
+{
+  "id": "shorts-reels-1080x1920",
+  "order": 3,
+  "label": "Shorts / Reels (1080 x 1920)",
+  "short": "Shorts / Reels",
+  "description": "Vertical 9:16 MP4 for YouTube Shorts, Instagram Reels and other vertical feeds. Always 1080 x 1920, up to 30 fps.",
+  "kind": "video",
+  "container": "mp4",
+  "extension": ".mp4",
+  "canvas": {
+    "long_edge": 1920,
+    "aspect": "9:16"
+  },
+  "fps_max": 30,
+  "video": {
+    "codec": "h264",
+    "quality": "high",
+    "target_kbps": 8000,
+    "max_kbps": 12000
+  },
+  "audio": {
+    "codec": "aac",
+    "bitrate": "160k",
+    "sample_rate": 48000,
+    "channels": 2
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "small-share",
+  "order": 5,
+  "label": "Small file for chat apps (720p)",
+  "short": "Small share",
+  "description": "Small MP4 for messengers and email: 720p, low bitrate, 30 fps.",
+  "kind": "video",
+  "container": "mp4",
+  "extension": ".mp4",
+  "canvas": {
+    "long_edge": 1280
+  },
+  "fps_max": 30,
+  "video": {
+    "codec": "h264",
+    "quality": "small",
+    "target_kbps": 1800,
+    "max_kbps": 2500
+  },
+  "audio": {
+    "codec": "aac",
+    "bitrate": "96k",
+    "sample_rate": 44100,
+    "channels": 2
+  }
+}

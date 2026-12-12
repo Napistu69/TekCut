@@ -1,0 +1,16 @@
+{
+  "id": "audio-only",
+  "order": 6,
+  "label": "Audio only (M4A)",
+  "short": "Audio only",
+  "description": "Just the sound of your cut, as an AAC .m4a file. No picture.",
+  "kind": "audio",
+  "container": "ipod",
+  "extension": ".m4a",
+  "audio": {
+    "codec": "aac",
+    "bitrate": "192k",
+    "sample_rate": 48000,
+    "channels": 2
+  }
+}

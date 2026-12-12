@@ -1,0 +1,148 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Qt system libraries (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3 libpulse0 libxcb-cursor0
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-build.txt
+          python -m pip install -e .
+
+      - name: Pinned LGPL ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          python tools/fetch_ffmpeg.py --platform win64
+          echo "TEKSTUDIO_FFMPEG_DIR=${{ github.workspace }}\vendor\ffmpeg\bin" >> $env:GITHUB_ENV
+          echo "TEKSTUDIO_REQUIRE_LGPL=1" >> $env:GITHUB_ENV
+
+      - name: Pinned LGPL ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          python tools/fetch_ffmpeg.py --platform linux64
+          echo "TEKSTUDIO_FFMPEG_DIR=$GITHUB_WORKSPACE/vendor/ffmpeg/bin" >> $GITHUB_ENV
+          echo "TEKSTUDIO_REQUIRE_LGPL=1" >> $GITHUB_ENV
+
+      - name: ffmpeg for tests only (macOS; never shipped)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+
+      - name: Tests
+        run: python -m pytest -q -rs
+
+      - name: Self-check
+        run: python -m tekstudio --diagnose diagnose.json
+
+      - name: Licence audit
+        run: python -m pytest -q tests/test_audit.py
+
+      - name: Export with the network switched off (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          "$TEKSTUDIO_FFMPEG_DIR/ffmpeg" -hide_banner -f lavfi -i testsrc2=size=640x360:rate=30:duration=4 -f lavfi -i sine=duration=4 -c:v mpeg4 -g 30 -c:a aac -shortest clip.mp4
+          PY="$(which python)"
+          sudo --preserve-env=TEKSTUDIO_FFMPEG_DIR,QT_QPA_PLATFORM unshare --net -- "$PY" -m tekstudio cut clip.mp4 --start 1 --end 3 -o offline-cut.mp4
+          sudo --preserve-env=TEKSTUDIO_FFMPEG_DIR,QT_QPA_PLATFORM unshare --net -- "$PY" -m tekstudio cut clip.mp4 --start 0 --end 3 --preset shorts-reels-1080x1920 -o offline-short.mp4
+          test -s offline-cut.mp4 && test -s offline-short.mp4
+
+  package-windows:
+    needs: test
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-build.txt
+          python -m pip install -e .
+
+      - name: Pinned LGPL ffmpeg (SHA-256 and licence checked)
+        run: python tools/fetch_ffmpeg.py --platform win64
+
+      - name: One-folder build
+        run: pyinstaller tekstudio.spec --noconfirm
+
+      - name: Check the build (no GPL Qt, ffmpeg present, self-check passes)
+        shell: pwsh
+        run: |
+          $app = "dist\TekStudio"
+          if (!(Test-Path "$app\_internal\ffmpeg\bin\ffmpeg.exe")) { throw "ffmpeg not bundled" }
+          if (!(Test-Path "$app\_internal\ffmpeg\LICENSE.txt")) { throw "ffmpeg licence not bundled" }
+          $gpl = "Charts|DataVisualization|Graphs|VirtualKeyboard|Quick3D|Qt63D|Qt3D|Coap|Mqtt|OpcUa"
+          $hits = Get-ChildItem -Recurse $app | Where-Object { $_.Name -match $gpl }
+          if ($hits) { $hits | ForEach-Object { $_.FullName }; throw "GPL-only Qt parts were bundled" }
+          foreach ($f in "opengl32sw.dll") {
+            if (Get-ChildItem -Recurse $app -Filter $f) { throw "$f should have been left out" }
+          }
+          Copy-Item LICENSE, THIRD_PARTY_NOTICES.md, README.md, CHANGELOG.md $app
+          $p = Start-Process -FilePath "$app\TekStudio.exe" -ArgumentList "--diagnose", "diagnose.json" -Wait -PassThru
+          Get-Content diagnose.json
+          if (!(Get-ChildItem -Recurse $app -Filter "Qt6Multimedia.dll")) { throw "preview player (Qt Multimedia) missing" }
+          if ($p.ExitCode -ne 0) { throw "Self-check failed (exit $($p.ExitCode))" }
+          & "$app\tekstudio-cli.exe" presets
+          if ($LASTEXITCODE -ne 0) { throw "CLI failed" }
+
+      - name: Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $v = python tools/version_info.py --version
+          if (!(Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup -y --no-progress }
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (!$iscc) { $iscc = Join-Path ([Environment]::GetFolderPath("ProgramFilesX86")) "Inno Setup 6\ISCC.exe" }
+          & $iscc "/DAppVersion=$v" installer\TekStudio.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+
+      - name: Portable zip and checksums
+        shell: pwsh
+        run: |
+          $v = python tools/version_info.py --version
+          New-Item -ItemType Directory -Force release | Out-Null
+          Compress-Archive -Path dist\TekStudio -DestinationPath "release\TekStudio-$v-windows-portable.zip" -Force
+          $files = "TekStudio_$($v)_x64-setup.exe", "TekStudio-$v-windows-portable.zip"
+          $lines = foreach ($f in $files) { "{0}  {1}" -f (Get-FileHash "release\$f" -Algorithm SHA256).Hash.ToLower(), $f }
+          [IO.File]::WriteAllLines("$PWD\release\TekStudio-$v-SHA256SUMS.txt", $lines)
+          Get-Content "release\TekStudio-$v-SHA256SUMS.txt"
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: TekStudio-windows
+          path: |
+            release/TekStudio_*_x64-setup.exe
+            release/TekStudio-*-windows-portable.zip
+            release/TekStudio-*-SHA256SUMS.txt
+          if-no-files-found: error

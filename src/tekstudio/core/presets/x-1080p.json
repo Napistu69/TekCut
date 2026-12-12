@@ -1,0 +1,26 @@
+{
+  "id": "x-1080p",
+  "order": 2,
+  "label": "X (Twitter) 1080p",
+  "short": "X 1080p",
+  "description": "MP4 that X accepts: H.264 up to 1920 px, up to 60 fps, AAC sound. Check X's current length limit for your account.",
+  "kind": "video",
+  "container": "mp4",
+  "extension": ".mp4",
+  "canvas": {
+    "long_edge": 1920
+  },
+  "fps_max": 60,
+  "video": {
+    "codec": "h264",
+    "quality": "high",
+    "target_kbps": 8000,
+    "max_kbps": 12000
+  },
+  "audio": {
+    "codec": "aac",
+    "bitrate": "160k",
+    "sample_rate": 48000,
+    "channels": 2
+  }
+}

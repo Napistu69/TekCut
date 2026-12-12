@@ -1,0 +1,5 @@
+# Runtime. Qt for Python (LGPL-3.0, used as unmodified, dynamically linked libraries) draws the window and
+# plays the preview (Qt Multimedia lives in the Addons wheel; only LGPL Qt modules are bundled, see the spec).
+PySide6-Essentials==6.12.1
+PySide6-Addons==6.12.1
+# Nothing else. ffmpeg/ffprobe (LGPL build) run as separate programs: python tools/fetch_ffmpeg.py

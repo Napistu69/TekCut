@@ -1,0 +1,27 @@
+{
+  "id": "square-1080",
+  "order": 4,
+  "label": "Square feed post (1080 x 1080)",
+  "short": "Square 1080",
+  "description": "1:1 MP4 for feed posts. Always 1080 x 1080.",
+  "kind": "video",
+  "container": "mp4",
+  "extension": ".mp4",
+  "canvas": {
+    "long_edge": 1920,
+    "aspect": "1:1"
+  },
+  "fps_max": 60,
+  "video": {
+    "codec": "h264",
+    "quality": "high",
+    "target_kbps": 6000,
+    "max_kbps": 9000
+  },
+  "audio": {
+    "codec": "aac",
+    "bitrate": "160k",
+    "sample_rate": 48000,
+    "channels": 2
+  }
+}

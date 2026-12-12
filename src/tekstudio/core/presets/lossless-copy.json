@@ -1,0 +1,29 @@
+{
+  "id": "lossless-copy",
+  "order": 1,
+  "label": "Lossless copy (original quality)",
+  "short": "Lossless copy",
+  "description": "Keeps the original video and sound exactly as they are. Takes seconds. Cuts start on the nearest keyframe.",
+  "kind": "copy",
+  "container": "source",
+  "fallback": {
+    "note": "Used only when you reframe: high-quality H.264 at the source size.",
+    "canvas": {
+      "long_edge": null
+    },
+    "video": {
+      "codec": "h264",
+      "quality": "high",
+      "target_kbps": 16000,
+      "max_kbps": 24000
+    },
+    "audio": {
+      "codec": "aac",
+      "bitrate": "192k",
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "container": "mp4",
+    "extension": ".mp4"
+  }
+}

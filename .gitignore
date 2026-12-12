@@ -1,0 +1,12 @@
+.venv/
+venv*/
+dist/
+build/
+release/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+smoke-*.png
+vendor/
+diagnose.json
