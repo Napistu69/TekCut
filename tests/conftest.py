@@ -30,10 +30,10 @@ def caps(tools, tmp_path_factory):
     return fr.probe_capabilities(tools, cache_dir=tmp_path_factory.mktemp("caps"))
 
 
-def _make(tools, out, *, size="640x360", dur=6, fps=30, gop=30, audio=True):
+def _make(tools, out, *, size="640x360", dur=6, fps=30, gop=30, audio=True, bframes=False):
     from tekstudio.core import ffmpeg_runner as fr
     enc = None
-    for cand in ("libopenh264", "libx264", "mpeg4"):
+    for cand in (("mpeg4",) if bframes else ("libopenh264", "libx264", "mpeg4")):
         if fr.test_encoder(tools, cand):
             enc = cand
             break
@@ -42,6 +42,8 @@ def _make(tools, out, *, size="640x360", dur=6, fps=30, gop=30, audio=True):
         args += ["-f", "lavfi", "-i", f"sine=frequency=440:sample_rate=48000:duration={dur}"]
     args += ["-c:v", enc, "-g", str(gop), "-pix_fmt", "yuv420p"]
     args += ["-b:v", "1M"] if enc != "mpeg4" else ["-q:v", "4"]
+    if bframes:
+        args += ["-bf", "2"]          # like x264/phone footage: frames stored out of display order
     if audio:
         args += ["-c:a", "aac", "-shortest"]
     args += ["-y", str(out)]
@@ -70,3 +72,9 @@ def ffprobe_json(tools, path):
     from tekstudio.core import ffmpeg_runner as fr
     p = fr.run(tools.ffprobe, ["-v", "error", "-print_format", "json", "-show_format", "-show_streams", "-i", str(path)])
     return json.loads(p.stdout)
+
+
+@pytest.fixture(scope="session")
+def bframe_clip(tools, tmp_path_factory):
+    """6 s clip with B-frames (built with the LGPL mpeg4 encoder, so every CI machine has it)."""
+    return _make(tools, tmp_path_factory.mktemp("media") / "bframes.mp4", bframes=True)

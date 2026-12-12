@@ -221,7 +221,10 @@ def _compile_copy(project, media, preset, output, src_paths, notes) -> ExportPla
     ext = _ext_for_copy(first, output)
     mp4 = ext.lower() in (".mp4", ".m4v", ".mov", ".m4a")
     tail_args = (["-movflags", "+faststart"] if mp4 else [])
-    common = ["-map", "0:V?", "-map", "0:a?", "-c", "copy", "-avoid_negative_ts", "make_zero"]
+    # MP4/MOV: leave timestamps to the muxer (edit lists). make_zero there turns the audio pre-roll before the
+    # keyframe and the B-frame delay into real playing time, so cuts came out ~0.1 s long on x264 sources.
+    shift = [] if mp4 else ["-avoid_negative_ts", "make_zero"]
+    common = ["-map", "0:V?", "-map", "0:a?", "-c", "copy", *shift]
     total = sum(s.duration for s in segs)
     inputs = sorted({src_paths[s.source] for s in segs})
     if len(segs) == 1:

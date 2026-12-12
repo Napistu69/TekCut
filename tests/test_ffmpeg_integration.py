@@ -61,7 +61,35 @@ def test_multi_segment_merge_skips_disabled(tools, caps, clip, tmp_path):
     plan = compiler.compile_export(p, m, "lossless-copy", tmp_path / "merge.mp4", caps=caps)
     assert plan.lossless
     out = run_plan(tools, plan)
-    assert dur(tools, out) == pytest.approx(3.0, abs=0.15)
+    # x264/B-frame sources: up to ~0.1 s extra per joined part (see the B-frame test below)
+    assert 2.95 <= dur(tools, out) <= 3.0 + 0.1 * 2
+
+
+def test_lossless_trim_is_not_padded_on_bframe_video(tools, caps, bframe_clip, tmp_path):
+    """Regression (macOS CI, x264 sources): -avoid_negative_ts make_zero made a 2 s MP4 cut 2.15-2.20 s long,
+    by turning the audio pre-roll and B-frame delay into real playing time."""
+    m = probe_media(bframe_clip, tools)
+    p = Project.for_media(bframe_clip, m.duration_s)
+    p.set_in(p.segments[0].id, 1.0)
+    p.set_out(p.segments[0].id, 3.0)
+    out = run_plan(tools, compiler.compile_export(p, m, "lossless-copy", tmp_path / "trim.mp4", caps=caps))
+    assert dur(tools, out) == pytest.approx(2.0, abs=0.07)
+    s = {x["codec_type"]: x for x in streams(tools, out)}
+    assert abs(float(s["video"].get("start_time", 0)) - float(s["audio"].get("start_time", 0))) < 0.03
+
+
+def test_lossless_merge_on_bframe_video_stays_close(tools, caps, bframe_clip, tmp_path):
+    """Lossless joins of B-frame video can keep up to ~2 extra frames per part (they can't be cut without
+    re-encoding); never more than that."""
+    m = probe_media(bframe_clip, tools)
+    p = Project.for_media(bframe_clip, m.duration_s)
+    p.split_at(1.0)
+    p.split_at(3.0)
+    p.split_at(5.0)
+    p.toggle(p.segments[1].id, False)
+    p.toggle(p.segments[3].id, False)
+    out = run_plan(tools, compiler.compile_export(p, m, "lossless-copy", tmp_path / "merge.mp4", caps=caps))
+    assert 2.95 <= dur(tools, out) <= 3.0 + 0.1 * 2
     assert not [f for f in tmp_path.iterdir() if f.name.startswith(".")]      # work folder removed
 
 

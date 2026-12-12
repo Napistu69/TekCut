@@ -18,3 +18,6 @@ First release: Quick Cut.
 - Settings (font, size, colour themes Ember and Jungle and more, custom colours), About, and an update check that only runs when you click it.
 - Sharp on 4K screens at any Windows scaling.
 - 100% offline. No accounts, no tracking, no watermark.
+
+Known limit: a lossless join of videos that store frames out of order (most phone and x264 footage) can keep up to
+about 2 extra frames at each join. Pick any other preset when a join must be frame-exact.
