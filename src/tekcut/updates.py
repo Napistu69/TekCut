@@ -55,7 +55,7 @@ def _safe_release_url(url: str) -> str:
 def check_latest(current: str = APP_VERSION, api_url: str = URL_LATEST_API, timeout: float = 8.0) -> UpdateResult:
     req = urllib.request.Request(api_url, headers={
         "Accept": "application/vnd.github+json",
-        "User-Agent": f"TekStudio/{current}",
+        "User-Agent": f"TekCut/{current}",
     })
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:

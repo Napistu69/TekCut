@@ -1,4 +1,4 @@
-"""About: what TekStudio is, what it is built on (with licences), this PC's details, and the GitHub / overseer.ae
+"""About: what TekCut is, what it is built on (with licences), this PC's details, and the GitHub / overseer.ae
 links. The update check here only runs when clicked."""
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from .theme.widgets import AppMark, GlassPanel, label
 
 def title_widget(win, role: str | None = None) -> SplitTitle:
     a, b = win.title_roles()
-    t = SplitTitle("Tek", "Studio", first_role=a, second_role=b)
+    t = SplitTitle("Tek", "Cut", first_role=a, second_role=b)
     if role:
         t.setProperty("role", role)
     return t
@@ -25,7 +25,7 @@ def title_widget(win, role: str | None = None) -> SplitTitle:
 class AboutPage(QWidget):
     BUILT_ON = [("FFmpeg (LGPL build)", "LGPL-3.0+", "Cuts, joins and exports, as a separate program"),
                 ("Qt for Python (PySide6)", "LGPL-3.0", "The window, the controls and the preview player"),
-                ("Python", "PSF", "The language TekStudio is written in")]
+                ("Python", "PSF", "The language TekCut is written in")]
 
     def __init__(self, win):
         super().__init__()
@@ -81,7 +81,7 @@ class AboutPage(QWidget):
             holder.setLayout(r)
             v.addWidget(holder)
         v.addSpacing(px(6))
-        v.addWidget(label("TekStudio only goes online when you click “Check for updates” (one question to GitHub; "
+        v.addWidget(label("TekCut only goes online when you click “Check for updates” (one question to GitHub; "
                           "nothing about you or your files is sent). ffmpeg is only allowed to open files on this PC.",
                           "faint", wrap=True))
         v.addSpacing(px(12))

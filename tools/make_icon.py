@@ -1,4 +1,4 @@
-"""Draw TekStudio's icon: assets/icon.svg (source), assets/icon/icon-<size>.png, assets/icon.png (256) and a
+"""Draw TekCut's icon: assets/icon.svg (source), assets/icon/icon-<size>.png, assets/icon.png (256) and a
 multi-size assets/icon.ico (16-256, PNG-compressed entries). Uses only Qt (QtSvg), no other dependency.
 
     python tools/make_icon.py

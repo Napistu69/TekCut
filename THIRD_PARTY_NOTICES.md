@@ -1,11 +1,11 @@
 # Third-party notices
 
-TekStudio itself is MIT licensed (see LICENSE). It ships with, or runs, these open-source parts.
+TekCut itself is MIT licensed (see LICENSE). It ships with, or runs, these open-source parts.
 None of them is GPL, AGPL or SSPL.
 
 ## FFmpeg (LGPL v3 or later)
 
-TekStudio runs `ffmpeg` and `ffprobe` as separate programs. The Windows installer and portable zip include the
+TekCut runs `ffmpeg` and `ffprobe` as separate programs. The Windows installer and portable zip include the
 BtbN "win64-lgpl-shared" build of FFmpeg n9.1 (`ffmpeg-n9.1-12-g79619c55e3-win64-lgpl-shared-9.1.zip`,
 SHA-256 `0a815b30835695c08bdcc280ae288378d636f3d42f1421521ce74df3ce9e0a4c`), from the dated release
 https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-12-07-13-42.
@@ -32,7 +32,7 @@ Qt modules that are GPL-only (Qt Charts, Data Visualization, Graphs, Virtual Key
 CoAP, MQTT, OPC UA) are not used and are left out of every build.
 
 Qt Multimedia plays the preview with its own LGPL FFmpeg libraries, which come inside the PySide6 wheel
-unchanged. It also needs the Qt Network library to load; TekStudio never uses it to go online.
+unchanged. It also needs the Qt Network library to load; TekCut never uses it to go online.
 
 ## Python (PSF licence)
 
@@ -41,8 +41,8 @@ https://docs.python.org/3/license.html
 
 ## PyInstaller bootloader (GPL v2 with a special exception)
 
-The small launcher that starts `TekStudio.exe` comes from PyInstaller. Its licence has an exception that lets it be
-used with programs under any licence, so it does not make TekStudio GPL. https://pyinstaller.org/en/stable/license.html
+The small launcher that starts `TekCut.exe` comes from PyInstaller. Its licence has an exception that lets it be
+used with programs under any licence, so it does not make TekCut GPL. https://pyinstaller.org/en/stable/license.html
 
 ## Inno Setup (installer only)
 

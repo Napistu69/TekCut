@@ -1,17 +1,19 @@
-# TekStudio
+# TekCut
 
 **The Tek, for the Tribe.** A free, offline video cutter for Windows. Open a video, cut out what you don't want,
 pick a shape for X, Shorts or Reels, and save. No account, no watermark, nothing sent anywhere.
 
-Version 0.1.0 "Quick Cut". MIT licence.
+Version 0.2.0 "Quick Cut". MIT licence.
 
-![TekStudio](assets/icon.png)
+TekCut was called TekStudio up to v0.1.0.
+
+![TekCut](assets/icon.png)
 
 ## What it does
 
 - **Cut and trim.** Mark where a part starts (I) and ends (O), split at the playhead (S), turn parts off, move them
   up or down. Undo and redo everything.
-- **Lossless when it can.** If you only cut, TekStudio copies the video straight from the original, with no quality
+- **Lossless when it can.** If you only cut, TekCut copies the video straight from the original, with no quality
   loss and in seconds. A green **Lossless Stream Copy** badge shows when that happens. If something forces a
   re-encode (a new shape, a preset, files that don't match), an amber **Re-encode** badge tells you why in plain words.
 - **Shapes for social media.** Source, 16:9, 9:16, 1:1 and 4:5. Fit it by cropping (**Fill**), with a **Blurred
@@ -27,11 +29,19 @@ Version 0.1.0 "Quick Cut". MIT licence.
 
 Pick one:
 
-- **Installer:** run `TekStudio_0.1.0_x64-setup.exe`. It adds Start-menu (and, if you like, desktop) shortcuts.
+- **Installer:** run `TekCut-0.2.0-win64-setup.exe`. It adds Start-menu (and, if you like, desktop) shortcuts.
   Later versions install over it in place, and your shortcuts and settings stay.
-- **Portable:** unzip `TekStudio-0.1.0-windows-portable.zip` anywhere and run `TekStudio.exe`.
+- **Portable:** unzip `TekCut-0.2.0-win64-portable.zip` anywhere and run `TekCut.exe`.
 
-Both include everything, FFmpeg too. You can check the download against `TekStudio-0.1.0-SHA256SUMS.txt`.
+Both include everything, FFmpeg too. You can check the download against `SHA256SUMS.txt`.
+
+### Already have TekStudio 0.1.0?
+
+Run the TekCut installer. It updates your TekStudio in place: one program, one Start-menu entry, and the old
+TekStudio shortcuts are replaced by TekCut ones (no duplicates). The first time TekCut starts it **copies** your
+TekStudio settings (look, colours, last folder, export log) into its own settings folder. Your old TekStudio
+settings folder is left exactly as it was. Projects you saved as `.tekstudio` still open; saving makes a
+new `.tekcut` file next to them.
 
 ## Use
 
@@ -58,16 +68,16 @@ Both include everything, FFmpeg too. You can check the download against `TekStud
 
 ### Command line
 
-`tekstudio-cli.exe` does the same work without the window:
+`tekcut-cli.exe` does the same work without the window:
 
-    tekstudio-cli cut input.mp4 --start 12 --end 40 -o clip.mp4
-    tekstudio-cli export project.tekstudio -o out.mp4 --preset shorts-reels-1080x1920
-    tekstudio-cli presets
-    TekStudio.exe --diagnose report.json
+    tekcut-cli cut input.mp4 --start 12 --end 40 -o clip.mp4
+    tekcut-cli export project.tekcut -o out.mp4 --preset shorts-reels-1080x1920
+    tekcut-cli presets
+    TekCut.exe --diagnose report.json
 
 ## Privacy
 
-TekStudio works 100% offline. No telemetry. The only time it goes online is when you click **Check for updates**
+TekCut works 100% offline. No telemetry. The only time it goes online is when you click **Check for updates**
 (off at start-up unless you switch it on), and then it only asks GitHub for the latest version number.
 
 ## For developers
@@ -76,8 +86,8 @@ TekStudio works 100% offline. No telemetry. The only time it goes online is when
     pip install -r requirements-build.txt && pip install -e .
     python tools/fetch_ffmpeg.py            # pinned LGPL ffmpeg into vendor/
     python -m pytest
-    pyinstaller tekstudio.spec --noconfirm  # dist\TekStudio\
-    iscc /DAppVersion=0.1.0 installer\TekStudio.iss
+    pyinstaller tekcut.spec --noconfirm  # dist\TekCut\
+    iscc /DAppVersion=0.2.0 installer\TekCut.iss
 
 GitHub Actions (`.github/workflows/ci.yml`) tests on Windows, Linux and macOS and builds the installer, the
 portable zip and the checksum file.
@@ -87,4 +97,4 @@ portable zip and the checksum file.
 MIT, see [LICENSE](LICENSE). FFmpeg (LGPL) and Qt/PySide6 (LGPL) are listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Made by TekTribe. [GitHub](https://github.com/Napistu69/TekStudio) · [overseer.ae](https://overseer.ae)
+Made by TekTribe. [GitHub](https://github.com/Napistu69/TekCut) · [overseer.ae](https://overseer.ae)

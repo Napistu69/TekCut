@@ -1,4 +1,4 @@
-"""TekStudio's own settings (settings.json in the config folder). The look lives in appearance.json (glass kit)."""
+"""TekCut's own settings (settings.json in the config folder). The look lives in appearance.json (glass kit)."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,7 @@ SETTINGS_FILE = "settings.json"
 @dataclass
 class Settings:
     snap_to_keyframes: bool = True          # default for new projects
-    check_updates_on_start: bool = False    # OFF by default: TekStudio never goes online unless you ask
+    check_updates_on_start: bool = False    # OFF by default: TekCut never goes online unless you ask
     volume: int = 80
     muted: bool = False
     last_dir: str = ""

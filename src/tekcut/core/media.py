@@ -167,10 +167,10 @@ def probe_media(path: str | os.PathLike, tools: fr.FFmpegTools | None = None) ->
     try:
         data = json.loads(p.stdout or "{}")
     except ValueError as exc:
-        raise ProbeError("ffprobe gave an answer TekStudio could not read") from exc
+        raise ProbeError("ffprobe gave an answer TekCut could not read") from exc
     info = parse_probe(path, data)
     if not info.has_video and not info.has_audio:
-        raise ProbeError("This file has no video or audio TekStudio can use.")
+        raise ProbeError("This file has no video or audio TekCut can use.")
     return info
 
 

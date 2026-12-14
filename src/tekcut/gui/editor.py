@@ -435,7 +435,7 @@ class EditorPage(QWidget):
         top.addLayout(col, 1)
         bar, f = flow_box(px(6))
         self.b_open = bar_button("Open video", "folder", "primary", win.open_video_dialog, "Open a video (Ctrl+O)")
-        self.b_proj = bar_button("Open project", "open", None, win.open_project_dialog, "Open a .tekstudio project")
+        self.b_proj = bar_button("Open project", "open", None, win.open_project_dialog, "Open a .tekcut project")
         self.b_save = bar_button("Save project", "save", None, win.save_project_dialog, "Save (Ctrl+S)")
         for b in (self.b_open, self.b_proj, self.b_save):
             f.addWidget(b)

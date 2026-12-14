@@ -1,4 +1,4 @@
-"""TekStudio's own settings sections (Appearance comes from the glass kit). Changes save at once."""
+"""TekCut's own settings sections (Appearance comes from the glass kit). Changes save at once."""
 from __future__ import annotations
 
 from ..core.presets import PRESETS
@@ -38,7 +38,7 @@ def sections(win) -> list[Section]:
         f.addWidget(bar_button("Test again", "retry", None, lambda: win.start_caps_probe(force=True)))
         f.addWidget(bar_button("View export log", "log", None, win.open_log))
         return section("FFmpeg & encoders", [
-            SettingRow("ffmpeg in use", "TekStudio ships an LGPL ffmpeg and runs it as a separate program. It may "
+            SettingRow("ffmpeg in use", "TekCut ships an LGPL ffmpeg and runs it as a separate program. It may "
                        "only open files on this PC.", None), win.w_caps,
             SettingRow("Graphics card test", "At start-up every GPU encoder (NVIDIA NVENC, Intel Quick Sync, AMD AMF) "
                        "gets a one-frame test. Only the ones that really work are used; otherwise the CPU takes over.",
@@ -48,7 +48,7 @@ def sections(win) -> list[Section]:
     def updates_section():
         win.w_update_status = label(win.update_status, "caption", wrap=True)
         return section("Updates", [
-            SettingRow("Check for updates when TekStudio starts", "Off unless you switch it on. One question to "
+            SettingRow("Check for updates when TekCut starts", "Off unless you switch it on. One question to "
                        "GitHub; nothing about you or your files is sent.",
                        _switch(s.check_updates_on_start, "Check at start",
                                lambda on: win.update_setting(check_updates_on_start=on))),

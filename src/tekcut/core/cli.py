@@ -1,11 +1,11 @@
-"""tekstudio: the command-line face of TekStudio (no window, works the same on Windows, macOS and Linux).
+"""tekcut: the command-line face of TekCut (no window, works the same on Windows, macOS and Linux).
 
-    tekstudio probe <file>                       what is inside a file (JSON)
-    tekstudio keyframes <file>                   keyframe times in seconds (JSON list)
-    tekstudio cut <file> --start S --end E -o OUT [--preset ID] [--aspect 9:16] [--fit blur_bg] [--anchor 0.4]
-    tekstudio export <project.tekstudio> -o OUT [--preset ID]
-    tekstudio presets                            list export presets
-    tekstudio diagnose                           health report (JSON)
+    tekcut probe <file>                       what is inside a file (JSON)
+    tekcut keyframes <file>                   keyframe times in seconds (JSON list)
+    tekcut cut <file> --start S --end E -o OUT [--preset ID] [--aspect 9:16] [--fit blur_bg] [--anchor 0.4]
+    tekcut export <project.tekcut> -o OUT [--preset ID]
+    tekcut presets                            list export presets
+    tekcut diagnose                           health report (JSON)
 """
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def _run_plan(plan, tools, quiet: bool) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="tekstudio", description=f"{APP_NAME} {APP_VERSION}: offline Quick Cut video "
+    ap = argparse.ArgumentParser(prog="tekcut", description=f"{APP_NAME} {APP_VERSION}: offline Quick Cut video "
                                  "tool (lossless trim, split, merge, reframe, export).")
     ap.add_argument("--version", action="version", version=f"{APP_NAME} {APP_VERSION}")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("keyframes", help="list keyframe times (seconds)")
     p.add_argument("file")
     for name in ("cut", "export"):
-        p = sub.add_parser(name, help="cut one range from a file" if name == "cut" else "export a .tekstudio project")
+        p = sub.add_parser(name, help="cut one range from a file" if name == "cut" else "export a .tekcut project")
         p.add_argument("file")
         if name == "cut":
             p.add_argument("--start", type=float, required=True)

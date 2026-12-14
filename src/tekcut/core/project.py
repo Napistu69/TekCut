@@ -1,7 +1,7 @@
-"""The .tekstudio project file (plain JSON, UTF-8, schema version 1) and the undo/redo stack.
+"""The .tekcut project file (plain JSON, UTF-8, schema version 1) and the undo/redo stack.
 
     {
-      "format": "tekstudio-project", "version": 1, "app": "TekStudio 0.1.0",
+      "format": "tekcut-project", "version": 1, "app": "TekCut 0.2.0",
       "sources":  [{"id": "s1", "path": "clips/take1.mp4", "abs_path": "C:/Videos/clips/take1.mp4"}],
       "segments": [{"id": "g1", "source": "s1", "start_s": 1.2, "end_s": 9.2, "enabled": true, "label": ""}],
       "aspect": "source", "fit": "fill", "crop_anchor": 0.4, "bar_color": "#000000",
@@ -9,7 +9,7 @@
     }
 
 Paths are saved relative to the project file when possible (so a folder can move) with the absolute path as a
-fallback. Keys TekStudio does not know are kept on save, so a newer version's extras survive an older save.
+fallback. Keys TekCut does not know are kept on save, so a newer version's extras survive an older save.
 """
 from __future__ import annotations
 
@@ -22,9 +22,12 @@ import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
-FORMAT = "tekstudio-project"
+FORMAT = "tekcut-project"
 VERSION = 1
-EXTENSION = ".tekstudio"
+EXTENSION = ".tekcut"
+# TekStudio (up to v0.1.0) saved ".tekstudio" files with this format name. They still open; saving writes ".tekcut".
+LEGACY_EXTENSION = ".tekstudio"
+LEGACY_FORMAT = "tekstudio-project"
 ASPECTS = ("source", "16:9", "9:16", "1:1", "4:5")
 FITS = ("fill", "blur_bg", "bars")
 DEFAULT_ANCHOR = 0.4
@@ -216,13 +219,13 @@ class Project:
 
     @classmethod
     def from_dict(cls, data: dict, base: Path | None = None) -> "Project":
-        if not isinstance(data, dict) or data.get("format") != FORMAT:
-            raise ProjectError("This is not a TekStudio project file.")
+        if not isinstance(data, dict) or data.get("format") not in (FORMAT, LEGACY_FORMAT):
+            raise ProjectError("This is not a TekCut project file.")
         ver = data.get("version")
         if not isinstance(ver, int) or ver < 1:
             raise ProjectError("The project file has no valid version number.")
         if ver > VERSION:
-            raise ProjectError(f"This project was made by a newer TekStudio (format {ver}); please update.")
+            raise ProjectError(f"This project was made by a newer TekCut (format {ver}); please update.")
         known = {"format", "version", "app", "sources", "segments", "aspect", "fit", "crop_anchor", "bar_color",
                  "preset", "snap_to_keyframes"}
         p = cls(extra={k: v for k, v in data.items() if k not in known})

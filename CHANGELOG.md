@@ -1,8 +1,22 @@
 # Changelog
 
-TekStudio uses semantic version numbers: MAJOR.MINOR.PATCH.
+TekCut uses semantic version numbers: MAJOR.MINOR.PATCH.
 
-## 0.1.0 (2026-12-12)
+## 0.2.0 (2026-12-14)
+
+TekStudio is now **TekCut**. Same program, new name: nothing else about how it cuts has changed.
+
+- Renamed everywhere you can see it: the window title, About, Settings, the program (`TekCut.exe`, `tekcut-cli.exe`),
+  the Start-menu and desktop shortcuts, the installer, the portable zip and the GitHub page
+  (https://github.com/Napistu69/TekCut). The old GitHub address forwards to the new one.
+- In-place upgrade: the installer is the same program to Windows as TekStudio's, so it updates an existing install
+  instead of adding a second one. The old TekStudio shortcuts are removed and TekCut ones take their place.
+- Settings carry over: on first start, if TekCut has no settings folder yet and a TekStudio one exists
+  (for example `%APPDATA%\TekStudio`), it is copied across. The old folder is never changed or deleted.
+- Projects now save as `.tekcut`. Old `.tekstudio` projects still open, and saving one writes a new `.tekcut` file.
+- Release files are now named `TekCut-<version>-win64-setup.exe`, `TekCut-<version>-win64-portable.zip` and `SHA256SUMS.txt`.
+
+## 0.1.0 (2026-12-12) (as TekStudio)
 
 First release: Quick Cut.
 

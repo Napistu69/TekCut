@@ -1,4 +1,4 @@
-"""TekStudio's main window: the glass shell wired to the player, the project, the engine and the export runner.
+"""TekCut's main window: the glass shell wired to the player, the project, the engine and the export runner.
 
 All app state lives here, never only in widgets, because a look change rebuilds every widget."""
 from __future__ import annotations
@@ -20,7 +20,7 @@ from ..core import ffmpeg_runner as fr
 from ..core.media import MediaInfo, ProbeError, fmt_time, nearest_keyframe, probe_keyframes, probe_media
 from ..core.paths import config_dir, export_log_path
 from ..core.presets import PRESETS
-from ..core.project import EXTENSION, Project, ProjectError, UndoStack
+from ..core.project import EXTENSION, LEGACY_EXTENSION, Project, ProjectError, UndoStack
 from ..settings import Settings
 from . import settings_pages
 from .about import AboutPage
@@ -33,9 +33,9 @@ from .theme.widgets import label
 
 VIDEO_FILTER = ("Video and audio (*.mp4 *.mov *.m4v *.mkv *.webm *.avi *.mts *.m2ts *.ts *.mpg *.mpeg *.wmv *.flv "
                 "*.3gp *.mp3 *.m4a *.wav *.flac *.ogg *.opus);;All files (*)")
-PROJECT_FILTER = f"TekStudio project (*{EXTENSION})"
-TITLE_ROLES = {"jungle": ("action", "text")}      # theme key -> ("Tek" role, "Studio" role)
-DEFAULT_TITLE_ROLES = ("action", "danger")        # Ember: gold #D9A441 "Tek" + ember #E5573B "Studio"
+PROJECT_FILTER = f"TekCut project (*{EXTENSION} *{LEGACY_EXTENSION})"
+TITLE_ROLES = {"jungle": ("action", "text")}      # theme key -> ("Tek" role, "Cut" role)
+DEFAULT_TITLE_ROLES = ("action", "danger")        # Ember: gold #D9A441 "Tek" + ember #E5573B "Cut"
 
 
 def asset_path(*parts: str) -> str:
@@ -62,7 +62,7 @@ class Bridge(QObject):
     update_done = Signal(object, bool)
 
 
-class StudioWindow(GlassShell):
+class CutWindow(GlassShell):
     URL_GITHUB = URL_GITHUB
     URL_OVERSEER = URL_OVERSEER
 
@@ -287,7 +287,7 @@ class StudioWindow(GlassShell):
             e.acceptProposedAction()
 
     def open_any(self, path: str) -> bool:
-        if path.lower().endswith(EXTENSION):
+        if path.lower().endswith((EXTENSION, LEGACY_EXTENSION)):
             return self.open_project(path)
         return self.open_video(path)
 
@@ -302,15 +302,15 @@ class StudioWindow(GlassShell):
     def open_project_dialog(self):
         if not self.interactive:
             return
-        path, _ = QFileDialog.getOpenFileName(self, "Open a TekStudio project", self.settings.last_dir or
+        path, _ = QFileDialog.getOpenFileName(self, "Open a TekCut project", self.settings.last_dir or
                                               os.path.expanduser("~"), PROJECT_FILTER)
         if path:
             self.open_project(path)
 
     def _load_media(self, path: str) -> MediaInfo | None:
         if self.tools is None:
-            self.show_message("ffmpeg is missing", "TekStudio needs its ffmpeg to read videos. Reinstall, or put "
-                              "ffmpeg next to TekStudio.")
+            self.show_message("ffmpeg is missing", "TekCut needs its ffmpeg to read videos. Reinstall, or put "
+                              "ffmpeg next to TekCut.")
             return None
         try:
             return probe_media(path, self.tools)
@@ -368,7 +368,7 @@ class StudioWindow(GlassShell):
         if not info.has_video or self.tools is None:
             return
         tools = self.tools
-        out = os.path.join(tempfile.gettempdir(), f"tekstudio-poster-{os.getpid()}.png")
+        out = os.path.join(tempfile.gettempdir(), f"tekcut-poster-{os.getpid()}.png")
         at = min(1.0, info.duration_s / 3) if info.duration_s else 0
 
         def work():
@@ -636,7 +636,7 @@ class StudioWindow(GlassShell):
 
     def start_export(self, path: str) -> bool:
         if self.tools is None:
-            self.show_message("ffmpeg is missing", "TekStudio needs its ffmpeg to export.")
+            self.show_message("ffmpeg is missing", "TekCut needs its ffmpeg to export.")
             return False
         try:
             plan = compiler.compile_export(self.project, self.media, self.project.preset, path, caps=self.caps,
@@ -699,7 +699,7 @@ class StudioWindow(GlassShell):
     def open_log(self):
         p = export_log_path()
         if not p.exists():
-            p.write_text("TekStudio export log (stays on this PC)\n", encoding="utf-8")
+            p.write_text("TekCut export log (stays on this PC)\n", encoding="utf-8")
         self.open_path(str(p))
 
     # ---- settings / about helpers -----------------------------------------------------------------
@@ -730,7 +730,7 @@ class StudioWindow(GlassShell):
         self.show_toast("Copied", "Version and system details are on the clipboard.")
 
     def check_updates(self, manual: bool = True):
-        """The ONLY network action in TekStudio: one GET to GitHub's public releases API, when you ask."""
+        """The ONLY network action in TekCut: one GET to GitHub's public releases API, when you ask."""
         self.update_status = "Checking GitHub…"
         self.rebuild_update_status()
         threading.Thread(target=lambda: self.bridge.update_done.emit(updates.check_latest(), manual),

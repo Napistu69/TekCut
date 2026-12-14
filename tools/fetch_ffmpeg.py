@@ -4,7 +4,7 @@
     python tools/fetch_ffmpeg.py --platform linux64
 
 One dated BtbN release, so the file, its checksum and its source stay findable. Only builds and CI use this;
-TekStudio itself never downloads anything."""
+TekCut itself never downloads anything."""
 from __future__ import annotations
 
 import argparse
@@ -42,7 +42,7 @@ def gpl_flags_in(blob: bytes) -> list[str]:
 
 def fetch(platform: str = "win64", dest: Path = ROOT / "vendor" / "ffmpeg") -> Path:
     asset, sha = PINS[platform]
-    req = urllib.request.Request(f"{BTBN}/{asset}", headers={"User-Agent": "TekStudio-build"})
+    req = urllib.request.Request(f"{BTBN}/{asset}", headers={"User-Agent": "TekCut-build"})
     with urllib.request.urlopen(req, timeout=600) as r:  # noqa: S310 - fixed https URL
         blob = r.read()
     got = hashlib.sha256(blob).hexdigest()

@@ -5,10 +5,10 @@ import json
 
 import pytest
 
-from tekstudio.core import compiler, presets
-from tekstudio.core import ffmpeg_runner as fr
-from tekstudio.core.media import AudioStream, MediaInfo, nearest_keyframe, parse_keyframes, parse_probe, prev_keyframe
-from tekstudio.core.project import Project, ProjectError, UndoStack
+from tekcut.core import compiler, presets
+from tekcut.core import ffmpeg_runner as fr
+from tekcut.core.media import AudioStream, MediaInfo, nearest_keyframe, parse_keyframes, parse_probe, prev_keyframe
+from tekcut.core.project import Project, ProjectError, UndoStack
 
 
 def info(path="/v/a.mp4", w=1920, h=1080, dur=10.0, audio=True, **kw):
@@ -216,7 +216,7 @@ def test_project_roundtrip_relative_paths_and_unknown_keys(tmp_path):
     p.extra["future_feature"] = {"keep": [1, 2]}
     out = p.save(tmp_path / "proj")
     data = json.loads(out.read_text(encoding="utf-8"))
-    assert out.suffix == ".tekstudio" and data["format"] == "tekstudio-project" and data["version"] == 1
+    assert out.suffix == ".tekcut" and data["format"] == "tekcut-project" and data["version"] == 1
     assert data["sources"][0]["path"] == "clips/take1.mp4" and data["future_feature"] == {"keep": [1, 2]}
     q = Project.load(out)
     assert q.snapshot() == p.snapshot() and q.sources[0].path == str(media)
@@ -224,11 +224,11 @@ def test_project_roundtrip_relative_paths_and_unknown_keys(tmp_path):
 
 
 def test_project_rejects_bad_files(tmp_path):
-    f = tmp_path / "bad.tekstudio"
+    f = tmp_path / "bad.tekcut"
     f.write_text('{"format": "something-else", "version": 1}')
     with pytest.raises(ProjectError):
         Project.load(f)
-    f.write_text('{"format": "tekstudio-project", "version": 99}')
+    f.write_text('{"format": "tekcut-project", "version": 99}')
     with pytest.raises(ProjectError, match="newer"):
         Project.load(f)
     with pytest.raises(ProjectError):

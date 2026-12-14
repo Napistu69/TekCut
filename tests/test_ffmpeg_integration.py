@@ -7,10 +7,10 @@ import time
 import pytest
 
 from conftest import ffprobe_json
-from tekstudio.core import compiler
-from tekstudio.core import ffmpeg_runner as fr
-from tekstudio.core.media import probe_keyframes, probe_media
-from tekstudio.core.project import Project
+from tekcut.core import compiler
+from tekcut.core import ffmpeg_runner as fr
+from tekcut.core.media import probe_keyframes, probe_media
+from tekcut.core.project import Project
 
 
 def run_plan(tools, plan, **kw):

@@ -1,4 +1,4 @@
-"""No-window health check: tekstudio --diagnose [out.json]  (also: tekstudio diagnose).
+"""No-window health check: tekcut --diagnose [out.json]  (also: tekcut diagnose).
 
 Prints a JSON report (and writes it to out.json when given). Exit code 0 = healthy: ffmpeg and ffprobe found,
 an LGPL build (unless you added your own GPL build), the filters the compiler needs are present, at least one
@@ -50,10 +50,10 @@ def report() -> dict:
     cmd = fr.build_cmd(tools.ffprobe, ["-v", "error", "-i", "x.mp4"])
     checks["protocol_whitelist_ok"] = fr.whitelist_ok(cmd)
     checks["presets_ok"] = len(PRESETS) >= 6
-    lgpl_required = tools.source in ("bundled", "vendor") or os.environ.get("TEKSTUDIO_REQUIRE_LGPL") == "1"
+    lgpl_required = tools.source in ("bundled", "vendor") or os.environ.get("TEKCUT_REQUIRE_LGPL") == "1"
     checks["license_ok"] = caps.lgpl or not lgpl_required
     if not caps.lgpl:
-        r["notes"] = ["This ffmpeg is a GPL build that you added yourself. TekStudio never ships one."]
+        r["notes"] = ["This ffmpeg is a GPL build that you added yourself. TekCut never ships one."]
     r["ok"] = all(checks.values())
     return r
 

@@ -1,5 +1,5 @@
-"""Read APP_NAME / APP_VERSION from src/tekstudio/__init__.py (regex, no import) and render the Windows version
-resource for TekStudio.exe. Also: python tools/version_info.py --version  (prints 0.1.0, used by CI/installer)."""
+"""Read APP_NAME / APP_VERSION from src/tekcut/__init__.py (regex, no import) and render the Windows version
+resource for TekCut.exe. Also: python tools/version_info.py --version  (prints 0.2.0, used by CI/installer)."""
 import os
 import re
 import sys
@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def read_constants() -> dict:
-    with open(os.path.join(ROOT, "src", "tekstudio", "__init__.py"), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "src", "tekcut", "__init__.py"), encoding="utf-8") as fh:
         text = fh.read()
     out = {}
     for key in ("APP_NAME", "APP_VERSION"):
@@ -19,13 +19,13 @@ def read_constants() -> dict:
     return out
 
 
-def render(exe_name: str = "TekStudio.exe", desc: str = "TekStudio - offline Quick Cut video editor") -> str:
+def render(exe_name: str = "TekCut.exe", desc: str = "TekCut - offline Quick Cut video editor") -> str:
     c = read_constants()
     ver, name = c["APP_VERSION"], c["APP_NAME"]
     nums = [int(n) for n in re.findall(r"\d+", ver)[:4]]
     nums += [0] * (4 - len(nums))
     tup = ", ".join(str(n) for n in nums)
-    return f"""# Generated at build time from src/tekstudio/__init__.py. Do not edit.
+    return f"""# Generated at build time from src/tekcut/__init__.py. Do not edit.
 VSVersionInfo(
   ffi=FixedFileInfo(filevers=({tup}), prodvers=({tup}), mask=0x3f, flags=0x0, OS=0x40004,
                     fileType=0x1, subtype=0x0, date=(0, 0)),

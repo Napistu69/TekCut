@@ -3,29 +3,29 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tekstudio"
-version = "0.1.0"
-description = "TekStudio: offline Quick Cut video editor (lossless trim, split, merge, social reframing)"
+name = "tekcut"
+version = "0.2.0"
+description = "TekCut: offline Quick Cut video editor (lossless trim, split, merge, social reframing)"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "TekTribe / Napištu" }]
-# Only LGPL-3.0 Qt for Python, used as unmodified shared libraries. The engine (tekstudio.core) needs nothing.
+# Only LGPL-3.0 Qt for Python, used as unmodified shared libraries. The engine (tekcut.core) needs nothing.
 dependencies = ["PySide6-Essentials==6.12.1", "PySide6-Addons==6.12.1"]
 
 [project.urls]
-Homepage = "https://github.com/Napistu69/TekStudio"
+Homepage = "https://github.com/Napistu69/TekCut"
 Site = "https://overseer.ae"
 
 [project.scripts]
-tekstudio = "tekstudio.entry:main"
+tekcut = "tekcut.entry:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"tekstudio.core" = ["presets/*.json"]
+"tekcut.core" = ["presets/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

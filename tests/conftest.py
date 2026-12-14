@@ -1,4 +1,4 @@
-"""Shared fixtures. Real ffmpeg tests use TEKSTUDIO_FFMPEG_DIR (CI: the pinned LGPL build) or whatever TekStudio finds.
+"""Shared fixtures. Real ffmpeg tests use TEKCUT_FFMPEG_DIR (CI: the pinned LGPL build) or whatever TekCut finds.
 Test clips are made by ffmpeg on the spot (testsrc2 + sine), so nothing is downloaded."""
 from __future__ import annotations
 
@@ -12,12 +12,12 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 @pytest.fixture(autouse=True)
 def _config_dir(tmp_path_factory, monkeypatch):
-    monkeypatch.setenv("TEKSTUDIO_CONFIG_DIR", str(tmp_path_factory.mktemp("cfg")))
+    monkeypatch.setenv("TEKCUT_CONFIG_DIR", str(tmp_path_factory.mktemp("cfg")))
 
 
 @pytest.fixture(scope="session")
 def tools():
-    from tekstudio.core import ffmpeg_runner as fr
+    from tekcut.core import ffmpeg_runner as fr
     t = fr.locate()
     if t is None:
         pytest.skip("ffmpeg not available")
@@ -26,12 +26,12 @@ def tools():
 
 @pytest.fixture(scope="session")
 def caps(tools, tmp_path_factory):
-    from tekstudio.core import ffmpeg_runner as fr
+    from tekcut.core import ffmpeg_runner as fr
     return fr.probe_capabilities(tools, cache_dir=tmp_path_factory.mktemp("caps"))
 
 
 def _make(tools, out, *, size="640x360", dur=6, fps=30, gop=30, audio=True, bframes=False):
-    from tekstudio.core import ffmpeg_runner as fr
+    from tekcut.core import ffmpeg_runner as fr
     enc = None
     for cand in (("mpeg4",) if bframes else ("libopenh264", "libx264", "mpeg4")):
         if fr.test_encoder(tools, cand):
@@ -69,7 +69,7 @@ def silent_clip(tools, tmp_path_factory):
 
 def ffprobe_json(tools, path):
     import json
-    from tekstudio.core import ffmpeg_runner as fr
+    from tekcut.core import ffmpeg_runner as fr
     p = fr.run(tools.ffprobe, ["-v", "error", "-print_format", "json", "-show_format", "-show_streams", "-i", str(path)])
     return json.loads(p.stdout)
 

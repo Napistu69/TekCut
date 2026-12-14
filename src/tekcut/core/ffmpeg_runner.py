@@ -1,6 +1,6 @@
 """Finding ffmpeg, asking it what it can do, and running exports.
 
-Rules that hold for every call TekStudio makes:
+Rules that hold for every call TekCut makes:
   * ffmpeg and ffprobe run as separate programs. Nothing links libav*, so our MIT code stays clean and the LGPL
     FFmpeg files stay replaceable.
   * Every input gets -protocol_whitelist file,crypto,data,pipe in front of its -i (build_cmd does it, and the
@@ -34,7 +34,7 @@ WHITELIST_ARGS = ("-protocol_whitelist", PROTOCOL_WHITELIST)
 EXE = ".exe" if sys.platform == "win32" else ""
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
-# Encoders tried at start-up, in the order TekStudio prefers them (first working one wins per codec).
+# Encoders tried at start-up, in the order TekCut prefers them (first working one wins per codec).
 HW_ENCODERS = ("h264_nvenc", "hevc_nvenc", "h264_qsv", "hevc_qsv", "h264_amf", "hevc_amf", "h264_videotoolbox",
                "h264_vaapi")
 SW_ENCODERS = ("libopenh264", "libsvtav1", "libvpx", "mpeg4", "libx264")   # libx264 only if YOU added a GPL ffmpeg
@@ -80,10 +80,10 @@ def _pair(folder: Path):
 
 
 def candidate_dirs() -> list[tuple[str, Path]]:
-    """Where to look, best first: TEKSTUDIO_FFMPEG_DIR, next to the exe (installer / portable zip, including
+    """Where to look, best first: TEKCUT_FFMPEG_DIR, next to the exe (installer / portable zip, including
     PyInstaller's _internal folder), the project's vendor/ffmpeg/bin (development), then PATH."""
     out: list[tuple[str, Path]] = []
-    env = os.environ.get("TEKSTUDIO_FFMPEG_DIR")
+    env = os.environ.get("TEKCUT_FFMPEG_DIR")
     if env:
         out.append(("env", Path(env)))
     exe_dir = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else None
@@ -346,7 +346,7 @@ def temp_output_for(final: Path) -> Path:
     """Hidden temp name in the destination folder with the same extension, so the muxer is the same and the final
     rename is atomic on the same drive."""
     final = Path(final)
-    return final.with_name(f".{final.stem}.tekstudio-part-{uuid.uuid4().hex[:8]}{final.suffix}")
+    return final.with_name(f".{final.stem}.tekcut-part-{uuid.uuid4().hex[:8]}{final.suffix}")
 
 
 OUTPUT_TOKEN = "{OUTPUT}"

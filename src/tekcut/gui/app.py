@@ -1,8 +1,8 @@
-"""Start TekStudio: the Qt application, the glass look (appearance.json) and the main window.
+"""Start TekCut: the Qt application, the glass look (appearance.json) and the main window.
 
-    TekStudio.exe [video-or-project]
-    TekStudio.exe --diagnose [out.json]                         no-window self-check (handled in entry.py)
-    TekStudio.exe --smoke-screenshot out.png [--theme jungle] [--size 1440x900] [--reframe] [--settings]
+    TekCut.exe [video-or-project]
+    TekCut.exe --diagnose [out.json]                         no-window self-check (handled in entry.py)
+    TekCut.exe --smoke-screenshot out.png [--theme jungle] [--size 1440x900] [--reframe] [--settings]
 """
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ def smoke_screenshot(argv: list[str]) -> int:
     theme = _opt(argv, "--theme", "ember")
     size = _opt(argv, "--size", "1440x900")
     w, h = (int(x) for x in size.lower().split("x"))
-    os.environ.setdefault("TEKSTUDIO_CONFIG_DIR", tempfile.mkdtemp(prefix="tekstudio-smoke-"))
+    os.environ.setdefault("TEKCUT_CONFIG_DIR", tempfile.mkdtemp(prefix="tekcut-smoke-"))
     app = make_app(argv)
     from .theme import Appearance, ThemeManager, set_manager
     from .theme.manager import manager
@@ -77,7 +77,7 @@ def smoke_screenshot(argv: list[str]) -> int:
     install_wheel_router()
     from ..core import ffmpeg_runner as fr
     from ..settings import Settings
-    from .window import StudioWindow, asset_path
+    from .window import CutWindow, asset_path
     from PySide6.QtGui import QIcon
     if os.path.isfile(asset_path("icon.png")):
         app.setWindowIcon(QIcon(asset_path("icon.png")))
@@ -88,7 +88,7 @@ def smoke_screenshot(argv: list[str]) -> int:
             app.processEvents()
             time.sleep(0.01)
 
-    win = StudioWindow(Settings(path=os.path.join(os.environ["TEKSTUDIO_CONFIG_DIR"], "settings.json")),
+    win = CutWindow(Settings(path=os.path.join(os.environ["TEKCUT_CONFIG_DIR"], "settings.json")),
                        interactive=False, startup_checks=False, with_player=False)
     win.resize(w, h)
     win.show()
@@ -96,7 +96,7 @@ def smoke_screenshot(argv: list[str]) -> int:
     if win.tools is not None:
         win.caps = fr.probe_capabilities(win.tools)
         win._on_caps(win.caps)
-        clip = demo_clip(win.tools, os.environ["TEKSTUDIO_CONFIG_DIR"])
+        clip = demo_clip(win.tools, os.environ["TEKCUT_CONFIG_DIR"])
         win.open_video(clip)
         win._load_poster(clip, win.media, sync=True)
         win._load_keyframes(clip, sync=True)
@@ -138,13 +138,13 @@ def main(argv: list[str] | None = None) -> int:
     from ..settings import Settings
     from .theme.manager import install
     from .theme.wheel import install_wheel_router
-    from .window import StudioWindow, asset_path
+    from .window import CutWindow, asset_path
     if os.path.isfile(asset_path("icon.png")):
         app.setWindowIcon(QIcon(asset_path("icon.png")))
     settings = Settings.load()
     install(config_dir())
     install_wheel_router()
-    win = StudioWindow(settings)
+    win = CutWindow(settings)
     if settings.window_zoomed:
         win.showMaximized()
     else:

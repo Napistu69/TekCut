@@ -80,7 +80,7 @@ def filter_names(graph: str) -> list[str]:
 def assert_lgpl_safe(graph: str) -> None:
     bad = sorted(set(filter_names(graph)) & FORBIDDEN_FILTERS)
     if bad:
-        raise ForbiddenFilterError(f"GPL-only filter(s) {', '.join(bad)} must never be used (TekStudio ships an "
+        raise ForbiddenFilterError(f"GPL-only filter(s) {', '.join(bad)} must never be used (TekCut ships an "
                                    "LGPL FFmpeg that does not have them)")
 
 
@@ -96,7 +96,7 @@ class Graph:
         if name in FORBIDDEN_FILTERS:
             raise ForbiddenFilterError(f"GPL-only filter {name!r} must never be used")
         if self.available is not None and name not in self.available:
-            raise CompileError(f"This ffmpeg has no {name!r} filter, so TekStudio will not build a graph with it")
+            raise CompileError(f"This ffmpeg has no {name!r} filter, so TekCut will not build a graph with it")
         self.used.append(name)
         return f"{name}={args}" if args else name
 
@@ -234,7 +234,7 @@ def _compile_copy(project, media, preset, output, src_paths, notes) -> ExportPla
         return ExportPlan([Step(args, s.duration, "Copying (lossless)")], output, True, notes, inputs=inputs,
                           duration_s=total)
     out_dir = Path(output).resolve().parent
-    work = out_dir / f".tekstudio-work-{uuid.uuid4().hex[:8]}"
+    work = out_dir / f".tekcut-work-{uuid.uuid4().hex[:8]}"
     steps = []
     names = []
     for n, s in enumerate(segs):
@@ -294,7 +294,7 @@ def _reframe(g: Graph, k: int, src_label: str, out_label: str, fit: str, W: int,
 def _graph_args(graph: str, work_parent: Path) -> tuple[list[str], list[Path]]:
     if len(graph) <= INLINE_GRAPH_LIMIT:
         return ["-filter_complex", graph], []
-    script = work_parent / f".tekstudio-graph-{uuid.uuid4().hex[:8]}.txt"
+    script = work_parent / f".tekcut-graph-{uuid.uuid4().hex[:8]}.txt"
     script.write_text(graph, encoding="utf-8")
     return ["-/filter_complex", str(script)], [script]
 

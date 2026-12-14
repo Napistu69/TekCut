@@ -1,11 +1,11 @@
-"""One entry point for both faces of TekStudio.
+"""One entry point for both faces of TekCut.
 
-    tekstudio                          open the window
-    tekstudio video.mp4                open the window with that video (or a .tekstudio project)
-    tekstudio --diagnose [out.json]    no-window health report (JSON), exit 0 when healthy
-    tekstudio --smoke-screenshot out.png [--theme jungle] [--size 1440x900]
+    tekcut                          open the window
+    tekcut video.mp4                open the window with that video (or a .tekcut project)
+    tekcut --diagnose [out.json]    no-window health report (JSON), exit 0 when healthy
+    tekcut --smoke-screenshot out.png [--theme jungle] [--size 1440x900]
                                        render the main window with a demo clip to a PNG and quit
-    tekstudio probe|keyframes|cut|export|diagnose ...   the command-line tool (see cli.py)
+    tekcut probe|keyframes|cut|export|diagnose ...   the command-line tool (see cli.py)
 """
 from __future__ import annotations
 
