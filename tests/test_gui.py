@@ -46,7 +46,7 @@ def test_themes_named_and_coloured():
     from tekcut.gui.theme.palette import DEFAULT_THEME, THEMES, Appearance
     assert DEFAULT_THEME == "ember" and THEMES["ember"].label == "Ember"
     j = THEMES["jungle"]
-    assert (j.text, j.accent, j.action, j.accent_fg) == ("#FFFFFF", "#005500", "#00FF7F", "#00FF7F")
+    assert (j.text, j.accent, j.action, j.accent_fg) == ("#FFFFFF", "#55FF00", "#00FF7F", "#55FF00")
     assert j.base_top == "#00AA00"
     assert THEMES["ember"].accent_fg == THEMES["ember"].accent
     assert Appearance.from_dict({"theme": "tektribe"}).theme == "ember"      # old saved key still works

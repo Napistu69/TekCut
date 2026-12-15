@@ -4,7 +4,7 @@ No Qt imports here, so this file can be tested and read without a display.
 
 The built-in TekTribe themes are the glass versions of the colour themes the other TekTribe tools offer
 (Emerald forest, Forest, Void, High contrast), the warm default "Ember" and "Jungle" (Napištu's preset: text
-#FFFFFF, accent #005500, background #00AA00, buttons #00FF7F, as deep forest-green glass).
+#FFFFFF, accent #55FF00, background #00AA00, buttons #00FF7F, as deep forest-green glass).
 """
 from __future__ import annotations
 
@@ -217,14 +217,14 @@ JUNGLE = _theme(
     panel_tint="#001800", panel_alpha=120, sidebar_tint="#001200", sidebar_alpha=150,
     border="rgba(0,255,127,0.30)", border_hot="rgba(0,255,127,0.70)", glow_always=True,
     text="#FFFFFF", text_dim="#D2F2D2", text_faint="#A6D8A6",
-    accent="#005500", accent_hover="#007000", accent_press="#004000", accent_text="#FFFFFF",
-    accent_soft="rgba(0,85,0,0.45)",
+    accent="#55FF00", accent_hover="#74FF2E", accent_press="#46D100", accent_text="#062B12",
+    accent_soft="rgba(85,255,0,0.20)",
     action="#00FF7F", action_hover="#5CFFAB", action_press="#00D96B", action_text="#062B12",
     underline=("#00FF7F", "#7CFFB8", "#FFD166"),
     ok="#00FF7F", warn="#FFD166", danger="#FF8A63",
     field_bg="rgba(0,20,0,0.50)", field_border="rgba(0,255,127,0.32)",
     hover_bg="rgba(0,255,127,0.12)", select_bg="rgba(0,85,0,0.55)",
-    menu_bg="#003300", scrim="rgba(0,16,0,0.60)", accent_fg="#00FF7F",
+    menu_bg="#003300", scrim="rgba(0,16,0,0.60)", accent_fg="#55FF00",
 )
 
 TEKTRIBE_EMBER = EMBER          # old name, kept for code that still says it
