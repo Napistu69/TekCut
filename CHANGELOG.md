@@ -2,6 +2,10 @@
 
 TekCut uses semantic version numbers: MAJOR.MINOR.PATCH.
 
+## 0.2.1 (2026-12-15)
+
+- Jungle theme accent changed to #55FF00 (was #005500); other Jungle colours unchanged.
+
 ## 0.2.0 (2026-12-14)
 
 TekStudio is now **TekCut**. Same program, new name: nothing else about how it cuts has changed.

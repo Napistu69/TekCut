@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tekcut"
-version = "0.2.0"
+version = "0.2.1"
 description = "TekCut: offline Quick Cut video editor (lossless trim, split, merge, social reframing)"
 readme = "README.md"
 license = "MIT"
