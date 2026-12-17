@@ -2,6 +2,10 @@
 
 TekCut uses semantic version numbers: MAJOR.MINOR.PATCH.
 
+## 0.2.2 (2026-12-17)
+
+- README now shows real screenshots of the app (the editor in Ember and in Jungle, and Settings). The portable zip carries the new README. The program itself works the same as 0.2.1.
+
 ## 0.2.1 (2026-12-15)
 
 - Jungle theme accent changed to #55FF00 (was #005500); other Jungle colours unchanged.

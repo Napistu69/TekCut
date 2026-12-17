@@ -3,7 +3,7 @@
 **The Tek, for the Tribe.** A free, offline video cutter for Windows. Open a video, cut out what you don't want,
 pick a shape for X, Shorts or Reels, and save. No account, no watermark, nothing sent anywhere.
 
-Version 0.2.1 "Quick Cut". MIT licence.
+Version 0.2.2 "Quick Cut". MIT licence.
 
 TekCut was called TekStudio up to v0.1.0.
 
@@ -37,9 +37,9 @@ TekCut was called TekStudio up to v0.1.0.
 
 Pick one:
 
-- **Installer:** run `TekCut-0.2.1-win64-setup.exe`. It adds Start-menu (and, if you like, desktop) shortcuts.
+- **Installer:** run `TekCut-0.2.2-win64-setup.exe`. It adds Start-menu (and, if you like, desktop) shortcuts.
   Later versions install over it in place, and your shortcuts and settings stay.
-- **Portable:** unzip `TekCut-0.2.1-win64-portable.zip` anywhere and run `TekCut.exe`.
+- **Portable:** unzip `TekCut-0.2.2-win64-portable.zip` anywhere and run `TekCut.exe`.
 
 Both include everything, FFmpeg too. You can check the download against `SHA256SUMS.txt`.
 
@@ -95,7 +95,7 @@ TekCut works 100% offline. No telemetry. The only time it goes online is when yo
     python tools/fetch_ffmpeg.py            # pinned LGPL ffmpeg into vendor/
     python -m pytest
     pyinstaller tekcut.spec --noconfirm  # dist\TekCut\
-    iscc /DAppVersion=0.2.1 installer\TekCut.iss
+    iscc /DAppVersion=0.2.2 installer\TekCut.iss
 
 GitHub Actions (`.github/workflows/ci.yml`) tests on Windows, Linux and macOS and builds the installer, the
 portable zip and the checksum file.
