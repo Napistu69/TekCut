@@ -9,6 +9,14 @@ TekCut was called TekStudio up to v0.1.0.
 
 ![TekCut](assets/icon.png)
 
+| Cutting a clip (Ember) | The same, in Jungle |
+|---|---|
+| ![TekCut editor with a clip split into three parts, the middle part turned off](docs/shots/editor.png) | ![TekCut editor in the Jungle theme](docs/shots/editor-jungle.png) |
+
+![TekCut Settings, Appearance page](docs/shots/settings.png)
+
+*Screenshots of the real app (0.2.1), captured on a Linux test machine with a generated test clip.*
+
 ## What it does
 
 - **Cut and trim.** Mark where a part starts (I) and ends (O), split at the playhead (S), turn parts off, move them
