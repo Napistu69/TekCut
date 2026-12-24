@@ -1,0 +1,18 @@
+TekCut
+Copyright (c) 2026 TekTribe / Napištu. Licensed under the MIT License (see LICENSE).
+https://github.com/Napistu69/TekCut  ·  https://overseer.ae
+
+TekCut's own code is MIT licensed. It uses these separately licensed open-source parts,
+which are shipped as separate, replaceable files in the one-folder Windows build:
+
+  * Qt 6 / Qt for Python (PySide6-Essentials, PySide6-Addons, shiboken6) — GNU LGPL-3.0
+    https://www.qt.io/qt-for-python  ·  https://code.qt.io/cgit/pyside/pyside-setup.git
+    Documented TekTribe Glass UI toolkit, dynamically linked and shipped unmodified as
+    separate shared libraries so users may replace them in compliance with LGPL-3.0.
+
+  * FFmpeg (LGPL build, pinned via tools/fetch_ffmpeg.py) — GNU LGPL-2.1+
+    https://ffmpeg.org/
+    Shipped as separate replaceable binaries/DLLs for lossless trim, split, merge, and export.
+
+TekCut works offline and contains no telemetry. The only optional network request is the
+user-initiated update check against GitHub Releases (off by default).

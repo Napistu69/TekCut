@@ -640,7 +640,7 @@ class SettingsPanel(QWidget):
 
     # ---- behaviour ---------------------------------------------------------
     def _pick_theme(self, key: str):
-        self._apply(theme=key)
+        self._apply(theme=key, custom_text="", custom_accent="", custom_bg="", custom_action="")
 
     def _typed_overrides(self) -> dict:
         return {k: r.current() for k, r in self.colour_rows.items()}

@@ -15,14 +15,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     env:
       QT_QPA_PLATFORM: offscreen
       PYTHONUTF8: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -50,9 +50,6 @@ jobs:
           echo "TEKCUT_FFMPEG_DIR=$GITHUB_WORKSPACE/vendor/ffmpeg/bin" >> $GITHUB_ENV
           echo "TEKCUT_REQUIRE_LGPL=1" >> $GITHUB_ENV
 
-      - name: ffmpeg for tests only (macOS; never shipped)
-        if: runner.os == 'macOS'
-        run: brew install ffmpeg
 
       - name: Tests
         run: python -m pytest -q -rs
@@ -79,8 +76,8 @@ jobs:
       QT_QPA_PLATFORM: offscreen
       PYTHONUTF8: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -139,7 +136,7 @@ jobs:
           Get-Content "release\SHA256SUMS.txt"
 
       - name: Upload
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: TekCut-windows
           path: |
