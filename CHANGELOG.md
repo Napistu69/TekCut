@@ -2,6 +2,11 @@
 
 TekCut uses semantic version numbers: MAJOR.MINOR.PATCH.
 
+## 0.2.3 (2026-12-24)
+- Settings → Appearance: clicking a built-in theme preset now clears saved custom colour overrides so the chosen theme takes effect immediately.
+- Added a NOTICE file documenting PySide6/shiboken6 (LGPL-3.0) and LGPL FFmpeg.
+- CI: dropped the cancelled macOS job and upgraded GitHub Actions workflow steps off deprecated Node.js 20 majors.
+
 ## 0.2.2 (2026-12-17)
 
 - README now shows real screenshots of the app (the editor in Ember and in Jungle, and Settings). The portable zip carries the new README. The program itself works the same as 0.2.1.

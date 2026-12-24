@@ -10,7 +10,7 @@ updates.py and runs only when you click "Check for updates".
 """
 
 APP_NAME = "TekCut"
-APP_VERSION = "0.2.2"          # single source of truth: the exe resource, installer and build spec read this
+APP_VERSION = "0.2.3"          # single source of truth: the exe resource, installer and build spec read this
 APP_USER_MODEL_ID = "TekTribe.TekCut"
 APP_COPYRIGHT = "Copyright (c) 2026 TekTribe / Napištu"
 APP_LICENSE = "MIT"

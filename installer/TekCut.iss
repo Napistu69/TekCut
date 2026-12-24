@@ -1,5 +1,5 @@
 ; TekCut Windows installer (Inno Setup 6, free and open source).
-;   iscc /DAppVersion=0.2.2 installer\TekCut.iss
+;   iscc /DAppVersion=0.2.3 installer\TekCut.iss
 ; Input: dist\TekCut\ (PyInstaller one-folder build). Output: release\TekCut-<ver>-win64-setup.exe
 ;
 ; TekCut was called TekStudio up to v0.1.0. This installer keeps TekStudio's AppId (the long number below) on
@@ -14,7 +14,7 @@
 ; videos and projects are never touched, also not on uninstall.
 
 #ifndef AppVersion
-  #define AppVersion "0.2.2"
+  #define AppVersion "0.2.3"
 #endif
 
 [Setup]
