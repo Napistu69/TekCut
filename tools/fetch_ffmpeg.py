@@ -20,15 +20,15 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BTBN_RELEASE = "autobuild-2026-12-07-13-42"
+BTBN_RELEASE = "autobuild-2026-12-24-14-01"
 BTBN = f"https://github.com/BtbN/FFmpeg-Builds/releases/download/{BTBN_RELEASE}"
 BTBN_RELEASE_PAGE = f"https://github.com/BtbN/FFmpeg-Builds/releases/tag/{BTBN_RELEASE}"
-FFMPEG_BUILD = "n9.1-12-g79619c55e3"
+FFMPEG_BUILD = "n9.1-58-gdc3fa0e87b"
 PINS = {
     "win64": (f"ffmpeg-{FFMPEG_BUILD}-win64-lgpl-shared-9.1.zip",
-              "0a815b30835695c08bdcc280ae288378d636f3d42f1421521ce74df3ce9e0a4c"),
+              "ef7f4a6d1a268cdff484d0d92d44746401b04aa2bfa6d3da08fd56f84417b9e5"),
     "linux64": (f"ffmpeg-{FFMPEG_BUILD}-linux64-lgpl-9.1.tar.xz",
-                "6e1ebd49cea23f3eea0ee72ea39b5f03607857f9ae7aa555baae7a95dbb49f2b"),
+                "bda6530b9428ab063f10e3277b9d18f5390821d68bb7d42ec65578b7a9cb920d"),
 }
 GPL_FLAGS = ("--enable-gpl", "--enable-nonfree", "--enable-libx264", "--enable-libx265", "--enable-librubberband",
              "--enable-libvidstab", "--enable-libfdk-aac")
